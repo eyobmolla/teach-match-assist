@@ -69,12 +69,12 @@ function TutorDetail() {
               <h3>Service areas</h3>
               <div className="tutor-card__chips">
                 {tutor.locations.length === 0 ? <span className="muted">Multiple areas</span>
-                  : tutor.locations.map((l) => <span key={l} className="chip">{l}</span>)}
+                  : tutor.locations.map((l: string) => <span key={l} className="chip">{l}</span>)}
               </div>
               <h3 style={{ marginTop: 20 }}>Availability</h3>
               <div className="tutor-card__chips">
                 {tutor.availability.length === 0 ? <span className="muted">Contact for availability</span>
-                  : tutor.availability.map((a) => <span key={a} className="chip chip--accent">{a}</span>)}
+                  : tutor.availability.map((a: string) => <span key={a} className="chip chip--accent">{a}</span>)}
               </div>
             </div>
           </div>
