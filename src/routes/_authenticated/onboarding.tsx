@@ -85,11 +85,14 @@ function StudentSection() {
   );
 }
 
+type TutorInput = {
+  headline: string; bio: string; subjects: string[]; locations: string[]; availability: string[]; hourly_rate: number;
+};
 function TutorSection({ initial }: { initial: { id: string; status: string } | null }) {
   const router = useRouter();
   const upsertFn = useServerFn(upsertTutorProfile);
   const upsert = useMutation({
-    mutationFn: (input: Parameters<typeof upsertFn>[0]["data"]) => upsertFn({ data: input }),
+    mutationFn: (input: TutorInput) => upsertFn({ data: input }),
     onSuccess: () => router.invalidate(),
   });
 
