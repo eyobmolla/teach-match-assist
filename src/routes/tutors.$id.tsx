@@ -48,7 +48,7 @@ function TutorDetail() {
               <h1 style={{ margin: 0 }}>{tutor.full_name}</h1>
               <p className="muted" style={{ marginTop: 4 }}>{tutor.headline}</p>
               <div className="tutor-card__chips" style={{ marginTop: 10 }}>
-                {tutor.subjects.map((s) => <span key={s} className="chip chip--primary">{s}</span>)}
+                {tutor.subjects.map((s: string) => <span key={s} className="chip chip--primary">{s}</span>)}
               </div>
             </div>
             <div style={{ textAlign: "right" }}>

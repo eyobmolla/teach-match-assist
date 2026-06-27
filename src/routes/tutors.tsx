@@ -70,7 +70,7 @@ function TutorsPage() {
               placeholder="e.g. Algebra"
             />
             <datalist id="subjects-list">
-              {facets.subjects.map((s) => <option key={s} value={s} />)}
+              {facets.subjects.map((s: string) => <option key={s} value={s} />)}
             </datalist>
           </div>
           <div className="field" style={{ margin: 0 }}>
@@ -83,7 +83,7 @@ function TutorsPage() {
               placeholder="Neighborhood"
             />
             <datalist id="locations-list">
-              {facets.locations.map((l) => <option key={l} value={l} />)}
+              {facets.locations.map((l: string) => <option key={l} value={l} />)}
             </datalist>
           </div>
           <div className="field" style={{ margin: 0 }}>
@@ -100,7 +100,7 @@ function TutorsPage() {
           </div>
         ) : (
           <div className="grid grid-cards">
-            {tutors.map((t) => (
+            {tutors.map((t: import("@/lib/tutors.functions").PublicTutor) => (
               <Link
                 key={t.id}
                 to="/tutors/$id"
@@ -117,7 +117,7 @@ function TutorsPage() {
                   <div className="tutor-card__rate">{formatCurrency(t.hourly_rate)}/hr</div>
                 </div>
                 <div className="tutor-card__chips">
-                  {t.subjects.slice(0, 4).map((s) => (<span key={s} className="chip chip--primary">{s}</span>))}
+                  {t.subjects.slice(0, 4).map((s: string) => (<span key={s} className="chip chip--primary">{s}</span>))}
                 </div>
                 <p className="muted text-sm" style={{ margin: 0 }}>
                   {t.locations.slice(0, 3).join(" · ") || "Multiple areas"}
